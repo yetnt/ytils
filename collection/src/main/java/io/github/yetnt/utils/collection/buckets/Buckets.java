@@ -28,6 +28,7 @@ public final class Buckets {
      *         is a bucket containing elements of a specific type from the original list.
      *         The order of buckets in the returned list corresponds to the order of {@code classes} provided.
      */
+    @NotNull
     public static <T> ArrayList<ArrayList<T>> of(ArrayList<T> original, @NotNull Class<?> ...classes) {
         ArrayList<ArrayList<T>> buckets = new ArrayList<>(classes.length);
         for (Class<?> c : classes) {
@@ -54,6 +55,7 @@ public final class Buckets {
      *         is a bucket containing elements that satisfy the condition of the corresponding {@link Bucket}.
      *         The order of buckets in the returned list corresponds to the order of {@code buckets} provided.
      */
+    @NotNull
     public static <T> ArrayList<ArrayList<T>> of(ArrayList<T> original, @NotNull Bucket ...buckets) {
         ArrayList<ArrayList<T>> bucketsList = new ArrayList<>(buckets.length);
         for (Bucket b : buckets) {

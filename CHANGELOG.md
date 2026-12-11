@@ -75,7 +75,13 @@ not even require using ytils-all, An example would be importing the
 - Started adding `cli` but nothing in there works at the moment but theres so many improvements
   that i need v2 now lol for J3Engine and Jaiva
 
-- Added `Quintic` functional interfaces [Uncomment when added.] 
+- Added `Quintic` functional interfaces
 - Fix `SimpleJSON#copy`
 - Add `ToJSONList`
 - other shiz
+
+# 2.1.0
+
+- Add `db` stuff from J3Engine (PAT) version which includes:
+  - `RecordField`, `TableColumns`, `Table`, `DBRecord`, `SQLOperator` 
+- Switch io utilities to use `functional` interfaces for checked exceptions.

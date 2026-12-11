@@ -173,7 +173,7 @@ public class SamePair<T> extends Pair<T, T> {
      */
     @NotNull
     @Contract(pure = true)
-    @Deprecated(since = "2.0.0", forRemoval = true)
+    @Deprecated(since = "2.1.0", forRemoval = true)
     public <U> U mapTo(@NotNull BiFunction<T, T, U> function) {
         return zip(function);
     }

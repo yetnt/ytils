@@ -1,5 +1,6 @@
 package io.github.yetnt.utils.io;
 
+import io.github.yetnt.utils.functional.consumer.ThrowableConsumer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -19,7 +20,7 @@ public final class FilesUtility {
      * @param path     The path to the file to be read.
      * @param consumer A Consumer that processes the Scanner object for the file content.
      */
-    public static void readFromFile(String path, Consumer<Scanner> consumer) throws IOException {
+    public static void  readFromFile(String path, ThrowableConsumer<Scanner, IOException> consumer) throws IOException {
         readFromFile(path, consumer, null);
     }
 
@@ -30,10 +31,10 @@ public final class FilesUtility {
      * @param consumer A Consumer that processes the Scanner object for the file content.
      * @param csn      The character set to use for reading the file. If null, UTF-8 is used.
      */
-    public static void readFromFile(String path, @NotNull Consumer<Scanner> consumer, Charset csn) throws IOException {
+    public static void readFromFile(String path, @NotNull ThrowableConsumer<Scanner, IOException> consumer, Charset csn) throws IOException {
         csn = csn == null ? StandardCharsets.UTF_8 : csn;
         try (Scanner scanner = new Scanner(new File(path), csn)) {
-            consumer.accept(scanner);
+            consumer.apply(scanner);
         }
     }
 
@@ -45,7 +46,7 @@ public final class FilesUtility {
      * @param name     The name of the file to be created.
      * @param consumer A Consumer that writes content to the PrintWriter object.
      */
-    public static void writeToFile(String path, String name, Consumer<PrintWriter> consumer) throws IOException {
+    public static void writeToFile(String path, String name, ThrowableConsumer<PrintWriter, IOException> consumer) throws IOException {
         writeToFile(path, name, consumer, null);
     }
 
@@ -57,11 +58,11 @@ public final class FilesUtility {
      * @param consumer A Consumer that writes content to the PrintWriter object.
      * @param csn      The character set to use for writing the file. If null, UTF-8 is used.
      */
-    public static void writeToFile(String path, String name, @NotNull Consumer<PrintWriter> consumer, Charset csn) throws IOException {
+    public static void writeToFile(String path, String name, @NotNull ThrowableConsumer<PrintWriter, IOException> consumer, Charset csn) throws IOException {
         csn = csn == null ? StandardCharsets.UTF_8 : csn;
         try (FileWriter w = new FileWriter(path + name, csn)) {
             PrintWriter writer = new PrintWriter(w, true);
-            consumer.accept(writer);
+            consumer.apply(writer);
             writer.close();
         }
     }
@@ -93,21 +94,21 @@ public final class FilesUtility {
         }, frameParent);
     }
 
-    public static void writeBinary(String path, String name, @NotNull Consumer<DataOutputStream> consumer) throws IOException {
+    public static void writeBinary(String path, String name, @NotNull ThrowableConsumer<DataOutputStream, IOException> consumer) throws IOException {
         try (DataOutputStream out = new DataOutputStream(
                 new BufferedOutputStream(
                         new FileOutputStream(new File(path, name))))) {
 
-            consumer.accept(out);
+            consumer.apply(out);
         }
     }
 
-    public static void readBinary(String path, String name, @NotNull Consumer<DataInputStream> consumer) throws IOException {
+    public static void readBinary(String path, String name, @NotNull ThrowableConsumer<DataInputStream, IOException> consumer) throws IOException {
         try (DataInputStream in = new DataInputStream(
                 new BufferedInputStream(
                         new FileInputStream(new File(path, name))))) {
 
-            consumer.accept(in);
+            consumer.apply(in);
 
         }
     }

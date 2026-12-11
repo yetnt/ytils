@@ -47,6 +47,8 @@ but the packages look like this:
     - `dcli` - Declarative cli stuff
     - `fcli` - Functional cli stuff
     - `types` - Common types between the 2
+  - `db` (Extremely small JDBC mini db ORM wrapper (Only saves))
+    - `RecordField`, `TableColumns`, `Table`, `DBRecord`, `SQLOperator`
   - `wtf` (Dont use anything here.)
     - `ThrowableCentiFunction` - A Function which takes 100 arguments, returns a result and might throw.
 
